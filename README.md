@@ -1,85 +1,75 @@
-# 📋 Template-Anleitung
+# German Used Car Market Analysis
 
-> **Für Kursteilnehmer*innen:** Diese Sektion nach dem Setup deines Projekts löschen!
+> Business-oriented data analysis of German used-car listings to identify relevant price drivers, market patterns and pricing limitations.
 
-## So verwenden Sie dieses Template:
-Dieses Template hilft dir, dein Data Science Projekt effizient zu organisieren und zu dokumentieren. Es bietet eine gängige Struktur, um deine Arbeit zu planen, durchzuführen und zu präsentieren.
+## Project Overview
 
-### 1. Template verwenden
-Templates können in GitHub über den Button **"Use this template" -> "Create a new repository"** in der oberen rechten Ecke in ein eigenes Repository überführt werden. Nutze diese Vorlage als Inspiration und passe sie an dein Projekt an! 
+This project analyzes used-car listings from the German market to identify relevant price drivers and market patterns.
 
-### 2. Projekt klonen
-Danach kannst du dein neues Repository direkt über VS Code klonen. Dazu öffnest du in VS Code die Kommando-Palette (Strg+Shift+P) bzw. (Cmd+Shift+P) auf dem Mac und gibst **"Git: Clone"** ein. Wähle dann "Clone from GitHub..." und melde dich ggf. bei GitHub an. Suche nach deinem Repository und wähle einen lokalen Ordner aus, in dem das Projekt gespeichert werden soll.
+The main business question is:
 
-### 3. Abhängigkeiten installieren
-Nachdem du das Repository geklont hast, musst du die Abhängigkeiten installieren. Öffne dazu ein neues Terminal in VS Code über die Menüleiste "Terminal"->"Neues Terminal" und führe die folgenden Befehle aus:
+**What are the main factors influencing used-car prices in the German market?**
 
-```bash
-uv sync
-```
+The analysis focuses on market structure, price differences and selected price drivers such as brand, brand segment, fuel type, transmission type, mileage, vehicle age and engine power.
 
-### 4. Erweiterungen hinzufügen
-Für dieses Projekt empfehlen wir die Installation der folgenden VS Code Erweiterungen:
-- **Python** (Microsoft) - Bietet Unterstützung für Python-Entwicklung.
-- **Jupyter** (Microsoft) - Ermöglicht das Arbeiten mit Jupyter Notebooks direkt in VS Code.
-- **Even Better TOML** (tamasfe) - Verbessert die Bearbeitung von TOML-Dateien.
-- **Ruff** (Astral Software) - Ein schneller Linter für Python, der dir hilft, sauberen Code zu schreiben.
-- **Material Icon Theme** (PKief) - Verbessert die Dateisymbole in VS Code für eine bessere Übersicht.
-
-Dafür kannst du den Erweiterungs-Tab in VS Code öffnen (Symbol mit den vier Quadraten auf der linken Seitenleiste) und in die Suchleiste `@recommended` eingeben. Danach sollten dir die empfohlenen Erweiterungen angezeigt werden.
-
-### Notebooks ausführen
-Im Ordner `notebooks/` findest du ein Jupyter Notebook namens `01_exploration.ipynb`, das als Ausgangspunkt für deine Datenanalyse dient. Öffne das Notebook in VS Code und wähle oben rechts dein virtuelles Environment als Kernel aus. Führe die Zellen nacheinander aus. Wenn alles geklappt hat wird das Notebook einen Datensatz von Kaggle laden und im Ordner `data/` speichern.
-
-Von hier an kannst du mit deinem Projekt starten und die Vorlagen nach belieben anpassen.
-
-Schaue dir für weitere Informationen zum Template die Datei [docs/project.md](./docs/project.md) an.
-
-
-Für dein Projekt kannst du die folgenden Abschnitte in der `README.md` Datei anpassen, um dein Projekt zu beschreiben und zu präsentieren. Lösche anschließend diese Anleitung.
+The goal is not to build a professional vehicle valuation tool, but to understand meaningful pricing patterns and limitations based on the available dataset.
 
 ---
 
-# [DEIN PROJEKTTITEL HIER] 🚀
+## Business Questions
 
-> Eine kurze, prägnante Beschreibung deines Data Science Projekts in 1-2 Sätzen.
+The project is structured around three guiding questions:
 
-## 📊 Projektübersicht
+1. **Market Structure**  
+   Which brands, fuel types and transmission types dominate the dataset?
 
-**Problemstellung:** 
-<!-- Beschreibe das Problem, das du lösen möchtest -->
+2. **Price Differences**  
+   How do average and median prices differ by brand, brand segment, fuel type and transmission type?
 
-**Ziel:** 
-<!-- Was ist das Hauptziel deines Projekts? -->
+3. **Price Drivers**  
+   How are used-car prices related to vehicle age, mileage and engine power?
 
-**Methoden:** 
-<!-- Welche Techniken/Algorithmen verwendest du? -->
+In addition, the project tests whether simple regression and classification models can explain part of the price variation.
 
+---
 
+## Dataset
 
-## Setup
+The analysis is based on a cleaned dataset of German used-car listings.
 
-Klone das Repository
+After data cleaning, the dataset contains:
+
+- **249,821 used-car listings**
+- **0.50% of records removed during cleaning**
+- **Average used-car price:** around €25,096
+- **Median used-car price:** around €19,888
+- **Average vehicle age:** around 6.7 years
+- **Median vehicle age:** 5 years
+
+The cleaning process removed implausible records, for example unrealistic vehicle years, extreme mileage values, unrealistic prices or implausible engine power.
+
+---
+
+## Tools and Technologies
+
+The analysis was created with:
+
+- Python
+- pandas
+- NumPy
+- Matplotlib
+- Seaborn
+- scikit-learn
+- Jupyter Notebook
+- Visual Studio Code
+
+---
+
+## How to Run the Project
+
+Clone the repository:
+
 ```bash
-# Repository klonen
-git clone [DEIN-REPO-LINK]
-cd [REPO-NAME]
-```
-
-Installiere [uv](https://uv.dev) (falls noch nicht installiert) und synchronisiere die Abhängigkeiten
-```bash
-# Dependencies installieren
-uv sync
-```
-
-### Ausführung
-
-Notebooks in dieser Reihenfolge ausführen:
-1. notebooks/01_exploration.ipynb
-<!--
-2. notebooks/02_preprocessing.ipynb
-3. notebooks/03_modeling.ipynb
-4. notebooks/04_results.ipynb
--->
-
+git clone [YOUR-REPOSITORY-LINK]
+cd [YOUR-REPOSITORY-NAME]
 
