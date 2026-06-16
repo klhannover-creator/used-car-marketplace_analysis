@@ -1,232 +1,176 @@
-# Data Science Projekt Template - Dokumentation
+# German Used Car Market Analysis
 
-## Überblick
+## Project Objective
 
-Dieses Template bietet eine strukturierte Grundlage für Data Science und Data Analytics Projekte. Es folgt Best Practices für Organisation, Reproduzierbarkeit und kollaboratives Arbeiten.
+This project analyzes German used-car listing data to identify relevant price drivers, market patterns and pricing limitations.
 
-## Projektstruktur
+The goal is to understand which vehicle characteristics influence used-car prices and how these insights can be interpreted from a business perspective.
 
-```
-template/
-├── .git/                       # Git Repository
-├── .venv/                      # Virtuelle Python-Umgebung
-├── .vscode/                    # VS Code Konfiguration
-│   ├── extensions.json         # Empfohlene VS Code Extensions
-│   └── settings.json           # Workspace-spezifische Einstellungen
-├── data/                       # Datenverzeichnis (nicht versioniert)
-│   ├── raw/                    # Rohdaten
-│   └── processed/              # Verarbeitete Daten
-├── docs/                       # Dokumentation
-│   └── project.md              # Projektbeschreibung und Anleitungen
-├── notebooks/                  # Jupyter Notebooks
-│   └── 01_exploration.ipynb    # Beispiel-Notebook
-├── src/                        # Python Source Code
-│   └── core/
-│       ├── __init__.py         # Macht core zu einem Package
-│       └── data.py             # Datenlade-Funktionen
-├── .gitignore                  # Git Ignore Regeln
-├── .python-version             # Python Version für uv
-├── pyproject.toml              # Projekt-Konfiguration
-├── README.md                   # Projekt-Beschreibung
-└── uv.lock                     # Abhängigkeiten Lock-File
-```
+The project is not intended to build a professional vehicle valuation tool. Instead, it focuses on exploratory data analysis, business-oriented interpretation and simple machine learning models.
 
-## Verzeichnisse und Dateien
+---
 
-### `.vscode/`
+## Business Questions
 
-Enthält VS Code spezifische Konfigurationen:
+The analysis is structured around the following business questions:
 
-- **`extensions.json`**: Empfohlene VS Code Extensions für das Projekt (z.B. Python, Jupyter)
-- **`settings.json`**: Workspace-spezifische Einstellungen
+1. Which brands, fuel types and transmission types dominate the dataset?
+2. How do prices differ by brand, brand segment, fuel type and transmission type?
+3. How are used-car prices related to vehicle age, mileage and engine power?
+4. Can simple regression and classification models explain or classify vehicle prices?
+5. What are the main limitations of the dataset and model results?
 
-### `data/`
+---
 
-Das Datenverzeichnis ist durch `.gitignore` vom Versionskontrollsystem ausgeschlossen und sollte **nicht** ins Repository committed werden.
+## Dataset
 
-- **`raw/`**: Ursprüngliche, unveränderte Rohdaten
-- **`processed/`**: Bereinigte, transformierte oder aggregierte Daten
+The analysis is based on a cleaned dataset of German used-car listings.
 
-**Wichtig**: Rohdaten sollten niemals überschrieben werden. Alle Transformationen werden in verarbeitete Daten gespeichert.
+After data cleaning, the dataset contains:
 
-### `notebooks/`
+- 249,821 used-car listings
+- 0.50% of records removed during cleaning
+- Average used-car price: around €25,096
+- Median used-car price: around €19,888
+- Average vehicle age: around 6.7 years
+- Median vehicle age: 5 years
 
-Jupyter Notebooks für explorative Datenanalyse und Experimente.
+The cleaning process removed implausible records, including unrealistic vehicle years, extreme mileage values, unrealistic prices and implausible engine power values.
 
-- **`01_exploration.ipynb`**: Beispiel-Notebook zum Testen des Setups
-  - Lädt einen Datensatz von Kaggle
-  - Zeigt erste explorative Analysen
-  - Dient als Vorlage für weitere Notebooks
+---
 
-**Naming Convention**: Nummerierung mit Präfix (01*, 02*, ...) für chronologische Reihenfolge.
+## Methodology
 
-### `src/core/`
+The project follows a structured data analysis workflow:
 
-Python-Module mit wiederverwendbarem Code, der aus Notebooks ausgelagert wird.
+1. Data loading and inspection
+2. Data cleaning and plausibility checks
+3. Exploratory data analysis
+4. Market structure analysis
+5. Price comparison by key vehicle attributes
+6. Price driver analysis
+7. Simple regression modeling
+8. Enhanced regression modeling
+9. Price segment classification
+10. Business interpretation and limitations
 
-- **`__init__.py`**: Macht `core` zu einem Python-Package
-- **`data.py`**: Funktionen zum Laden und Verarbeiten von Daten (z.B. Kaggle Downloads)
+---
 
-**Best Practice**: Code, der in mehreren Notebooks verwendet wird, sollte in Module ausgelagert werden.
+## Key Analyses
 
-### `pyproject.toml`
+### Market Structure
 
-Zentrale Konfigurationsdatei für das Python-Projekt. Sie definiert Metadaten und Abhängigkeiten.
+The project analyzes which brands, fuel types and transmission types are most common in the dataset.
 
-#### Projekt-Metadaten anpassen
+This helps to understand the composition of the used-car market sample before interpreting price differences.
 
-```toml
-[project]
-name = "dpp-template"                       # Ändern Sie dies auf Ihren Projektnamen
-version = "0.1.0"                           # Versionsnummer
-description = "Add your description here"   # Kurze Projektbeschreibung
-readme = "README.md"                        # Pfad zur README-Datei
-requires-python = ">=3.14"                  # Unterstützte Python-Version
-```
+### Price Differences
 
-*Passe diese Felder an dein Projekt an!*
+The analysis compares average and median prices across:
 
-#### Abhängigkeiten
+- Brand
+- Brand segment
+- Fuel type
+- Transmission type
+- Vehicle age groups
+- Mileage groups
+- Engine power groups
 
-Die `dependencies` Liste enthält alle benötigten Python-Pakete:
+Median prices are especially important because vehicle prices can contain strong outliers.
 
-```toml
-dependencies = [
-    "ipykernel>=7.0.1",      # Jupyter Kernel
-    "kagglehub>=0.3.13",     # Kaggle Integration
-    "matplotlib>=3.10.7",    # Plotting
-    "pandas>=2.3.3",         # Datenanalyse
-    "seaborn>=0.13.2",       # Visualisierung
-    "duckdb>=1.4.1",         # In-Memory Datenbank für Analysen mit SQL
-    "scikit-learn>=1.7.2",   # Machine Learning
-]
-```
+### Price Drivers
 
-> [**ipykernel**](https://ipykernel.readthedocs.io/)  
-  Stellt die Verbindung zwischen Jupyter Notebooks und dem Python-Kernel her. Ermöglicht die interaktive Ausführung von Python-Code in Jupyter-Umgebungen.
+The project investigates how vehicle price is related to:
 
-> [**kagglehub**](https://github.com/Kaggle/kagglehub)  
-  Offizielles Python-Package für die Integration mit Kaggle, ermöglicht den einfachen Zugriff auf Kaggle-Datasets und -Modelle. Vereinfacht das Herunterladen und Verwalten von Kaggle-Ressourcen direkt aus Python-Code.
+- Vehicle age
+- Mileage
+- Engine power
 
-> [**matplotlib**](https://matplotlib.org/stable/index.html)  
-  Die grundlegende Plotting-Bibliothek für Python, bietet umfangreiche Möglichkeiten zur Erstellung statischer, animierter und interaktiver Visualisierungen. Dient als Basis für viele andere Visualisierungsbibliotheken.
+The analysis confirms that newer vehicles, lower mileage and higher engine power are generally associated with higher prices.
 
-> [**pandas**](https://pandas.pydata.org/docs/)  
-  Die zentrale Bibliothek für Datenanalyse in Python mit leistungsstarken Datenstrukturen wie DataFrame und Series. Bietet intuitive Werkzeuge für Datenmanipulation, -bereinigung und -analyse.
+---
 
-> [**seaborn**](https://seaborn.pydata.org/)  
-  High-Level-Visualisierungsbibliothek basierend auf matplotlib, spezialisiert auf statistische Grafiken. Ermöglicht die Erstellung ästhetisch ansprechender und informativer Visualisierungen mit weniger Code.
+## Modeling
 
-> [**duckdb**](https://duckdb.org/docs/)  
-  Hochperformante In-Memory SQL-Datenbank, optimiert für analytische Workloads (OLAP). Ermöglicht SQL-Abfragen direkt auf DataFrames und CSV-Dateien ohne externe Datenbankserver.
+### Simple Regression Model
 
-> [**scikit-learn**](https://scikit-learn.org/stable/documentation.html)  
-  Die umfassendste Machine-Learning-Bibliothek für Python mit Algorithmen für Klassifikation, Regression, Clustering und mehr. Bietet eine einheitliche API und umfangreiche Tools für Modelltraining, -evaluation und -präprozessierung.
+A simple linear regression model was used to test how well basic numerical variables can explain used-car prices.
 
-#### Build System
+Input features:
 
-Das Build System ermöglicht es, den `src/core` Code als importierbares Python-Package zu verwenden:
+- Vehicle age
+- Mileage
+- Engine power
 
-```toml
-[build-system]
-requires = ["uv_build>=0.8.9,<0.9.0"]
-build-backend = "uv_build"
+Target variable:
 
-[tool.uv.build-backend]
-module-name = "core"
-```
+- Price in euros
 
-Dadurch kannst du in Notebooks `from core.data import ...` verwenden.
+The model is useful for understanding the direction and strength of basic price drivers, but it is not precise enough for professional vehicle valuation.
 
-### `.gitignore`
+### Enhanced Regression Model
 
-Definiert Dateien und Ordner, die nicht ins Git Repository committed werden sollen:
+An enhanced regression model was tested by adding categorical features such as:
 
-- Virtuelle Umgebungen (`.venv/`)
-- Datenverzeichnisse (`data/`)
-- Cache-Dateien (`__pycache__/`, `*.pyc`)
-- IDE-spezifische Dateien
-- Wurde mit [gitignore.io](https://www.toptal.com/developers/gitignore) generiert
+- Brand
+- Fuel type
+- Transmission type
 
-### `uv.lock`
+These text-based categories were transformed into numerical features before modeling.
 
-Lock-File, das exakte Versionen aller Abhängigkeiten festhält. Gewährleistet Reproduzierbarkeit.
+The result shows that adding more variables does not automatically improve model performance. More detailed and cleaner vehicle-level data would be needed for a stronger pricing model.
 
-**Wichtig**: Diese Datei sollte ins Repository committed werden!
+### Price Segment Classification
 
-## Dependency Management mit UV
+Instead of predicting the exact price, the project also tests whether vehicles can be classified into broader price segments.
 
-UV ist ein moderner, schneller Python Package Manager. Hier sind die wichtigsten Befehle:
+This approach is more robust than exact price prediction and can be useful for business applications such as market segmentation, prioritization or dealer steering.
 
-### Pakete hinzufügen
+---
 
-```bash
-uv add <paketname>
-```
+## Key Findings
 
-Beispiel:
+- Vehicle age, mileage and engine power are relevant price drivers.
+- Brand and brand segment have a strong influence on price levels.
+- Median prices are often more reliable than average prices because used-car prices include outliers.
+- A simple regression model can explain part of the price variation, but is not accurate enough for precise vehicle valuation.
+- Price segment classification is easier and more robust than exact price prediction.
+- Additional categorical variables do not automatically improve model performance.
+- Data quality and missing vehicle-level details limit the accuracy of advanced pricing conclusions.
 
-```bash
-uv add numpy
-uv add plotly>=5.0.0
-```
+---
 
-Dies fügt das Paket zu `pyproject.toml` hinzu und aktualisiert `uv.lock`.
+## Limitations
 
-### Pakete entfernen
+The project has several limitations:
 
-```bash
-uv remove <paketname>
-```
+- The dataset may contain incorrect or inconsistent listing information.
+- Some fuel-type classifications appear questionable and should be interpreted with caution.
+- Important vehicle details such as exact model version, equipment level, condition, accident history or number of previous owners are missing.
+- The models are simplified and are intended for analytical learning and business insight generation.
+- The models should not be used as production-level pricing tools.
 
-Beispiel:
+---
 
-```bash
-uv remove numpy
-```
+## Business Relevance
 
-### Abhängigkeiten synchronisieren
+The project shows how used-car listing data can be used to generate business insights for automotive marketplaces, dealers or mobility companies.
 
-```bash
-uv sync
-```
+Possible business applications include:
 
-Installiert alle in `pyproject.toml` definierten Pakete und bringt die virtuelle Umgebung auf den aktuellen Stand.
+- Understanding market composition
+- Identifying relevant price drivers
+- Comparing price levels across segments
+- Supporting dealer consulting
+- Improving market transparency
+- Building first ideas for pricing or lead-prioritization logic
 
-**Wichtig**: Führe `uv sync` aus nach:
+---
 
-- Clone eines Repositories
-- Änderungen an `pyproject.toml`
-- Pull von Updates
+## Conclusion
 
-## Workflow
+The analysis shows that used-car prices are influenced by a combination of vehicle age, mileage, engine power, brand and segment.
 
-### Projekt-Setup
+Simple machine learning models can support the interpretation of price patterns, but they require better and more detailed vehicle-level data for reliable price prediction.
 
-1. Repository klonen oder Template kopieren
-2. Abhängigkeiten installieren: `uv sync`
-3. Öffne `01_exploration.ipynb` in VS Code und Wähle oben rechts dein Environment als Kernel
-4. `01_exploration.ipynb` ausführen, um Setup zu testen.
-5. Bei Problemen an Mentoring wenden
-
-### Entwicklung
-
-1. Analysen in Notebooks durchführen
-2. Wiederverwendbaren Code in `src/core/` Module auslagern
-3. Daten in `data/raw/` ablegen (nicht committen!)
-4. Verarbeitete Daten in `data/processed/` speichern
-5. Regelmäßig committen mit aussagekräftigen Commit-Messages
-6. Mindestens einmal pro Tag Änderungen auf GitHub pushen
-
-### Kollaboration
-
-1. Regelmäßig pushen und pullen um Konflikte zu vermeiden
-2. Nach Änderungen an `pyproject.toml` bzw. `uv.lock` immer `uv sync` ausführen
-
-## Best Practices
-
-- **Daten nicht versionieren**: Große Datensätze gehören nicht ins Git Repository
-- **Reproduzierbarkeit**: `uv.lock` committen für identische Umgebungen
-- **Code-Organisation**: Wiederholter Code → Module, Einmalige Analysen → Notebooks
-- **Dokumentation**: README und Docstrings aktuell halten
-- **Naming**: Aussagekräftige Namen für Notebooks und Module
+The most useful outcome of the project is not a perfect price prediction model, but a structured understanding of market patterns, price drivers, data limitations and possible business applications.
